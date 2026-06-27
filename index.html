@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Niswah — Portfolio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --navy: #0a0f1e;
+        --navy-mid: #111827;
+        --white: #f0f4ff;
+        --violet: #7c3aed;
+        --violet-light: #a78bfa;
+        --sage: #6ee7b7;
+        --muted: #94a3b8;
+        --card-bg: rgba(255, 255, 255, 0.04);
+        --border: rgba(255, 255, 255, 0.08);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--navy);
+        color: var(--white);
+        font-family: "Inter", sans-serif;
+        font-size: 16px;
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 100;
+        padding: 20px 0;
+        transition:
+          background 0.4s,
+          padding 0.4s;
+      }
+      nav.scrolled {
+        background: rgba(10, 15, 30, 0.92);
+        backdrop-filter: blur(16px);
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .nav-logo {
+        font-family: "Playfair Display", serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--white);
+        text-decoration: none;
+        letter-spacing: -0.02em;
+      }
+      .nav-logo span {
+        color: var(--violet-light);
+      }
+      .nav-links {
+        display: flex;
+        gap: 36px;
+        list-style: none;
+      }
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.88rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--white);
+      }
+
+      /* hamburger */
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+      }
+      .hamburger span {
+        width: 24px;
+        height: 2px;
+        background: var(--white);
+        border-radius: 2px;
+        transition: 0.3s;
+      }
+      .mobile-menu {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--navy);
+        z-index: 99;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+      }
+      .mobile-menu.open {
+        display: flex;
+      }
+      .mobile-menu a {
+        color: var(--white);
+        text-decoration: none;
+        font-size: 1.6rem;
+        font-family: "Playfair Display", serif;
+      }
+      .close-menu {
+        position: absolute;
+        top: 24px;
+        right: 32px;
+        font-size: 2rem;
+        cursor: pointer;
+        color: var(--muted);
+        background: none;
+        border: none;
+      }
+
+      /* ── HERO ── */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 120px 32px 80px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+      }
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.18;
+      }
+      .blob-1 {
+        width: 600px;
+        height: 600px;
+        background: var(--violet);
+        top: -100px;
+        left: -150px;
+        animation: float 8s ease-in-out infinite;
+      }
+      .blob-2 {
+        width: 400px;
+        height: 400px;
+        background: var(--sage);
+        bottom: -50px;
+        right: -80px;
+        animation: float 10s ease-in-out infinite reverse;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(30px, -30px);
+        }
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        max-width: 1100px;
+        margin: 0 auto;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .hero-eyebrow {
+        font-size: 0.8rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--sage);
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .hero-eyebrow::before {
+        content: "";
+        width: 32px;
+        height: 1px;
+        background: var(--sage);
+      }
+
+      .hero-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(3rem, 7vw, 5.5rem);
+        font-weight: 900;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        margin-bottom: 24px;
+      }
+      .hero-title .name-line {
+        display: block;
+        background: linear-gradient(
+          135deg,
+          var(--white) 0%,
+          var(--violet-light) 60%,
+          var(--sage) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: shimmer 4s ease-in-out infinite;
+        background-size: 200%;
+      }
+      @keyframes shimmer {
+        0%,
+        100% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+      }
+
+      .hero-sub {
+        font-size: 1.05rem;
+        color: var(--muted);
+        margin-bottom: 40px;
+        max-width: 460px;
+      }
+      .hero-sub span {
+        color: var(--violet-light);
+        font-weight: 500;
+      }
+
+      .hero-cta {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        padding: 14px 32px;
+        background: var(--violet);
+        color: #fff;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        box-shadow: 0 0 0 0 rgba(124, 58, 237, 0);
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(124, 58, 237, 0.45);
+      }
+      .btn-ghost {
+        padding: 14px 32px;
+        border: 1px solid var(--border);
+        color: var(--white);
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 500;
+        font-size: 0.9rem;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .btn-ghost:hover {
+        border-color: var(--violet-light);
+        background: var(--card-bg);
+      }
+
+      .hero-avatar-wrap {
+        position: relative;
+      }
+      .hero-avatar {
+        width: 240px;
+        height: 240px;
+        border-radius: 32px;
+        object-fit: cover;
+        border: 1px solid var(--border);
+        position: relative;
+        z-index: 1;
+        display: block;
+      }
+      .hero-avatar-placeholder {
+        width: 240px;
+        height: 240px;
+        border-radius: 32px;
+        background: linear-gradient(
+          135deg,
+          rgba(124, 58, 237, 0.3),
+          rgba(110, 231, 183, 0.2)
+        );
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Playfair Display", serif;
+        font-size: 5rem;
+        font-weight: 700;
+        color: var(--violet-light);
+        position: relative;
+        z-index: 1;
+      }
+      .hero-avatar-ring {
+        position: absolute;
+        inset: -12px;
+        border-radius: 40px;
+        border: 1px solid rgba(124, 58, 237, 0.3);
+        animation: pulse-ring 3s ease-in-out infinite;
+      }
+      @keyframes pulse-ring {
+        0%,
+        100% {
+          opacity: 0.3;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.7;
+          transform: scale(1.03);
+        }
+      }
+
+      /* ── SECTION BASE ── */
+      section {
+        padding: 100px 32px;
+      }
+      .section-max {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .section-label {
+        font-size: 0.78rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--sage);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .section-label::before {
+        content: "";
+        width: 24px;
+        height: 1px;
+        background: var(--sage);
+      }
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 48px;
+      }
+
+      /* ── ABOUT ── */
+      #about {
+        background: var(--navy-mid);
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+        align-items: start;
+      }
+      .about-text p {
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.85;
+        margin-bottom: 20px;
+      }
+      .about-text p:last-child {
+        margin-bottom: 0;
+      }
+      .about-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 32px;
+      }
+      .pill {
+        padding: 7px 18px;
+        border: 1px solid var(--border);
+        border-radius: 100px;
+        font-size: 0.82rem;
+        color: var(--muted);
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+      }
+      .pill:hover {
+        border-color: var(--violet-light);
+        color: var(--violet-light);
+      }
+
+      .about-stats {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .stat-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px 32px;
+        backdrop-filter: blur(10px);
+        transition:
+          border-color 0.3s,
+          transform 0.3s;
+      }
+      .stat-card:hover {
+        border-color: rgba(124, 58, 237, 0.4);
+        transform: translateX(6px);
+      }
+      .stat-num {
+        font-family: "Playfair Display", serif;
+        font-size: 2.6rem;
+        font-weight: 900;
+        color: var(--violet-light);
+        line-height: 1;
+        margin-bottom: 6px;
+      }
+      .stat-label {
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+
+      /* ── PORTFOLIO ── */
+      #portofolio {
+        background: var(--navy);
+      }
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .port-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        overflow: hidden;
+        transition:
+          border-color 0.3s,
+          transform 0.3s;
+        cursor: default;
+      }
+      .port-card:hover {
+        border-color: rgba(124, 58, 237, 0.5);
+        transform: translateY(-6px);
+      }
+
+      .port-img-wrap {
+        height: 240px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .port-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+      .port-card:hover .port-img-wrap img {
+        transform: scale(1.05);
+      }
+
+      .port-body {
+        padding: 24px 28px;
+      }
+      .port-tag {
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--sage);
+        margin-bottom: 10px;
+      }
+      .port-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        letter-spacing: -0.01em;
+      }
+      .port-desc {
+        font-size: 0.9rem;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      /* ── CONTACT ── */
+      #contact {
+        background: var(--navy-mid);
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 64px;
+        align-items: start;
+      }
+      .contact-info h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+      .contact-info p {
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.8;
+        margin-bottom: 32px;
+      }
+      .contact-links {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .contact-link {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: color 0.2s;
+      }
+      .contact-link:hover {
+        color: var(--white);
+      }
+      .contact-link-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        flex-shrink: 0;
+      }
+
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .form-label {
+        font-size: 0.82rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+      .form-input,
+      .form-textarea {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 18px;
+        color: var(--white);
+        font-family: "Inter", sans-serif;
+        font-size: 0.95rem;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .form-input:focus,
+      .form-textarea:focus {
+        border-color: var(--violet);
+      }
+      .form-textarea {
+        resize: vertical;
+        min-height: 130px;
+      }
+      .form-input::placeholder,
+      .form-textarea::placeholder {
+        color: rgba(148, 163, 184, 0.5);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 40px 32px;
+        text-align: center;
+      }
+      .footer-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .footer-text {
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+      .footer-text a {
+        color: var(--violet-light);
+        text-decoration: none;
+      }
+      .footer-text a:hover {
+        text-decoration: underline;
+      }
+
+      /* ── DIVIDER ── */
+      .section-divider {
+        width: 1px;
+        height: 80px;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          var(--border),
+          transparent
+        );
+        margin: 0 auto;
+      }
+
+      /* ── SCROLL REVEAL ── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(32px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .hero-inner {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .hero-avatar-wrap {
+          display: none;
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .portfolio-grid {
+          grid-template-columns: 1fr;
+        }
+        .port-card.featured {
+          grid-column: span 1;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav id="navbar">
+      <div class="nav-inner">
+        <a class="nav-logo" href="#">Nis<span>wah</span></a>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#portofolio">Portfolio</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" onclick="openMenu()">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+      <button class="close-menu" onclick="closeMenu()">×</button>
+      <a href="#about" onclick="closeMenu()">About</a>
+      <a href="#portofolio" onclick="closeMenu()">Portfolio</a>
+      <a href="#contact" onclick="closeMenu()">Contact</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+      </div>
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            Saya Mahasiswi Universitas Pamulang PSDKU Serang
+          </div>
+          <h1 class="hero-title">
+            <span
+              style="
+                display: block;
+                font-size: 0.45em;
+                font-weight: 400;
+                color: var(--muted);
+                font-family: &quot;Inter&quot;, sans-serif;
+                letter-spacing: 0;
+                margin-bottom: 10px;
+              "
+              >Halo, saya</span
+            >
+            <span class="name-line">Rt. Niswatu<br />W Qudsiyah</span>
+          </h1>
+          <p class="hero-sub">
+            Mahasiswi Sistem Informasi yang passionate dalam membangun
+            <span>pengalaman web yang bermakna</span> — driven by purpose, grown
+            with love.
+          </p>
+          <div class="hero-cta">
+            <a href="#portofolio" class="btn-primary">Lihat Portfolio →</a>
+            <a href="#contact" class="btn-ghost">Hubungi Saya</a>
+          </div>
+        </div>
+        <div class="hero-avatar-wrap">
+          <div class="hero-avatar-ring"></div>
+          <img
+            src="img/niswah.png"
+            alt="Profile"
+            style="width: 250px; height: auto"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-max">
+        <div class="reveal">
+          <div class="section-label">Tentang Saya</div>
+          <h2 class="section-title">
+            Lebih dari sekadar<br /><em>kode & UI</em>
+          </h2>
+        </div>
+        <div class="about-grid reveal">
+          <div class="about-text">
+            <p>
+              Saya adalah mahasiswi semester 5 Program Studi Sistem Informasi
+              yang memiliki ketertarikan pada pengembangan website. Saya percaya
+              teknologi yang baik lahir dari pemahaman yang tulus tentang
+              manusia di balik layarnya.
+            </p>
+            <p>
+              Di luar kampus, saya senang menghabiskan waktu bersama keluarga —
+              mengajak adik-adik bermain, jalan-jalan, atau sekadar tertawa
+              bersama. Saya juga punya satu sahabat sejati dan sepupu
+              sefrekuensi yang selalu hadir untuk berbagi cerita.
+            </p>
+            <p>
+              Pribadi yang bertanggung jawab, adaptif, dan senang berkolaborasi.
+              Setiap pengalaman adalah bekal untuk terus tumbuh dan memberi
+              dampak nyata.
+            </p>
+            <div class="about-pills">
+              <span class="pill">Web Development</span>
+              <span class="pill">Sistem Informasi</span>
+              <span class="pill">UI/UX</span>
+              <span class="pill">Bootstrap</span>
+              <span class="pill">HTML & CSS</span>
+              <span class="pill">Problem Solving</span>
+            </div>
+          </div>
+          <div class="about-stats">
+            <div class="stat-card">
+              <div class="stat-num">
+                5<span style="font-size: 1.2rem">th</span>
+              </div>
+              <div class="stat-label">
+                Semester — Program Studi Sistem Informasi
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">∞</div>
+              <div class="stat-label">
+                Semangat belajar hal-hal baru setiap harinya
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" style="color: var(--sage)">♡</div>
+              <div class="stat-label">
+                Acts of Service — cara saya mengekspresikan kepedulian
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portofolio">
+      <div class="section-max">
+        <div class="reveal">
+          <div class="section-label">Portfolio</div>
+          <h2 class="section-title">Momen yang<br /><em>membentuk saya</em></h2>
+        </div>
+        <div class="portfolio-grid">
+          <div class="port-card reveal">
+            <div class="port-img-wrap">
+              <img src="img/sahbt.jfif.jpeg" alt="Sahabat" />
+            </div>
+            <div class="port-body">
+              <div class="port-tag">Persahabatan</div>
+              <div class="port-title">My Best Friend</div>
+              <p class="port-desc">
+                Memiliki satu sahabat yang selalu ada dalam berbagai situasi —
+                baik saat senang maupun menghadapi kesulitan. Kami saling
+                mendukung, berbagi cerita, dan memberikan semangat untuk terus
+                berkembang. Persahabatan yang tulus adalah hadiah yang tak
+                ternilai.
+              </p>
+            </div>
+          </div>
+
+          <div class="port-card reveal">
+            <div class="port-img-wrap">
+              <img src="img/warunggung.jfif.jpeg" alt="pkm" />
+            </div>
+            <div class="port-body">
+              <div class="port-tag">Pengabdian Masyarakat</div>
+              <div class="port-title">PkM — SMAN 1 Warunggunung</div>
+              <p class="port-desc">
+                Kegiatan Pengabdian kepada Masyarakat bersama mahasiswa semester
+                5, berkontribusi langsung pada dunia pendidikan dan komunitas
+                sekitar.
+              </p>
+            </div>
+          </div>
+
+          <div class="port-card reveal">
+            <div class="port-img-wrap">
+              <img src="img/sepupu.jfif.jpeg" alt="sepupu" />
+            </div>
+            <div class="port-body">
+              <div class="port-tag">Keluarga</div>
+              <div class="port-title">My Cousin</div>
+              <p class="port-desc">
+                Sepupu yang sangat sefrekuensi — berbagi pengalaman, bertukar
+                cerita, dan saling memotivasi. Kebersamaan kami dipenuhi tawa
+                dan momen sederhana yang selalu membekas.
+              </p>
+            </div>
+          </div>
+
+          <div class="port-card reveal">
+            <div class="port-img-wrap">
+              <img src="img/Aimu.jfif.jpeg" alt="keluarga" />
+            </div>
+            <div class="port-body">
+              <div class="port-tag">Keluarga</div>
+              <div class="port-title">My Younger Siblings</div>
+              <p class="port-desc">
+                Adik-adik yang sangat saya sayangi mengajarkan saya arti
+                kesabaran, kasih sayang, dan pentingnya menikmati setiap momen
+                kecil bersama orang-orang terdekat.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-max">
+        <div class="reveal">
+          <div class="section-label">Kontak</div>
+          <h2 class="section-title">Mari <em>terhubung</em></h2>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <h3>Saya terbuka untuk kolaborasi & percakapan baru</h3>
+            <p>
+              Apakah kamu ingin berkolaborasi, berbagi ide, atau sekadar menyapa
+              — pesan saya selalu terbuka. Saya percaya bahwa koneksi yang baik
+              dimulai dari percakapan sederhana.
+            </p>
+            <div class="contact-links">
+              <a
+                href="http://instagram.com/iwaheee._/"
+                class="contact-link"
+                target="_blank"
+              >
+                <div class="contact-link-icon">📸</div>
+                <span>@iwaheee._ — Instagram</span>
+              </a>
+              <a href="mailto:niswah@email.com" class="contact-link">
+                <div class="contact-link-icon">✉️</div>
+                <span>niswah@email.com</span>
+              </a>
+            </div>
+          </div>
+          <div class="reveal">
+            <div class="contact-form">
+              <div class="form-group">
+                <label class="form-label">Nama Lengkap</label>
+                <input type="text" class="form-input" placeholder="Nama kamu" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input
+                  type="email"
+                  class="form-input"
+                  placeholder="nama@email.com"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Pesan</label>
+                <textarea
+                  class="form-textarea"
+                  placeholder="Tulis pesanmu di sini..."
+                ></textarea>
+              </div>
+              <button
+                class="btn-primary"
+                style="align-self: flex-start; border: none; cursor: pointer"
+                type="button"
+              >
+                Kirim Pesan →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <p class="footer-text">
+          Dibuat dengan penuh cinta oleh
+          <a href="http://instagram.com/iwaheee._/" target="_blank"
+            >Rt. Niswatu W Qudsiyah</a
+          >
+          &nbsp;·&nbsp; © 2025
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Nav scroll
+      const nav = document.getElementById("navbar");
+      window.addEventListener("scroll", () => {
+        nav.classList.toggle("scrolled", window.scrollY > 40);
+      });
+
+      // Mobile menu
+      function openMenu() {
+        document.getElementById("mobileMenu").classList.add("open");
+      }
+      function closeMenu() {
+        document.getElementById("mobileMenu").classList.remove("open");
+      }
+
+      // Scroll reveal
+      const reveals = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+              setTimeout(() => e.target.classList.add("visible"), i * 80);
+              observer.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+      reveals.forEach((r) => observer.observe(r));
+    </script>
+  </body>
+</html>
